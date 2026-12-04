@@ -1,8 +1,7 @@
 # CanchaYa Cloud
 
-> **Video de presentación:** _Agregar aquí el enlace al video._
-
-Aplicación para registrar canchas, reservar horarios y simular pagos. La infraestructura AWS se administra con Terraform; EKS recibe los manifiestos declarativos de `k8s/`. El ALB de entrada lo reconcilia el AWS Load Balancer Controller a partir del Ingress de Kubernetes.
+- **Diagrama de arquitectura (Drive):** https://drive.google.com/file/d/1ciG7RJFZDe9QS8neZAfgjZ3ERsrZtiZB/view?usp=sharing
+- **Video de demostración (6-8 min):** [PENDIENTE: pegar aquí enlace de YouTube/Drive al finalizar AWS]
 
 ## Requisitos
 
