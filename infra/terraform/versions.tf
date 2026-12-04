@@ -1,10 +1,10 @@
 # Create the state bucket before terraform init:
-# aws s3api create-bucket --bucket canchaya-terraform-state-<ACCOUNT_ID> --region us-east-1
+# aws s3api create-bucket --bucket canchaya-tfstate-590184068430 --region us-east-1
 terraform {
   required_version = ">= 1.10.0"
 
   backend "s3" {
-    bucket       = "REPLACE_WITH_UNIQUE_CANCHAYA_STATE_BUCKET"
+    bucket       = "canchaya-tfstate-590184068430"
     key          = "canchaya/terraform.tfstate"
     region       = "us-east-1"
     encrypt      = true

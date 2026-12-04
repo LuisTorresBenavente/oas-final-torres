@@ -16,7 +16,7 @@ Adoptar CloudFront delante de un Application Load Balancer (ALB). El ALB enruta 
 
 ## Consecuencias
 
-Se centraliza TLS y el punto de entrada, con posibilidad de caché para contenido estático. La configuración de origen, invalidaciones, encabezados y reglas del ALB debe evitar cachear respuestas de API. Esta plantilla local no aprovisiona CloudFront ni ALB.
+CloudFront y su Origin Access Control (OAC) para el bucket privado de S3 están definidos en `infra/terraform/main.tf`. El Application Load Balancer se aprovisiona mediante AWS Load Balancer Controller al reconciliar `k8s/03-ingress.yaml`; después se configura su DNS como origen `/api/*` de CloudFront. Así se centraliza TLS para los usuarios y se puede cachear contenido estático, mientras las respuestas de API se envían sin caché.
 
 ## Costo
 

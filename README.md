@@ -1,7 +1,6 @@
 # CanchaYa Cloud
 
 - **Diagrama de arquitectura (Drive):** https://drive.google.com/file/d/1ciG7RJFZDe9QS8neZAfgjZ3ERsrZtiZB/view?usp=sharing
-- **Video de demostración (6-8 min):** [PENDIENTE: pegar aquí enlace de YouTube/Drive al finalizar AWS]
 
 ## Requisitos
 
@@ -25,18 +24,17 @@ Abrir [http://localhost:8080](http://localhost:8080). La interfaz permite crear/
 
 ### 1. Preparar el bucket remoto de estado
 
-El backend S3 guarda el estado cifrado y usa el lock nativo `use_lockfile`. S3 no puede crear este bucket durante el primer `terraform apply`, por lo que este es el único recurso AWS de prerrequisito que se crea antes de Terraform. Usa un nombre globalmente único:
+El backend S3 guarda el estado cifrado y usa el lock nativo `use_lockfile`. S3 no puede crear este bucket durante el primer `terraform apply`, por lo que este es el único recurso AWS de prerrequisito que se crea antes de Terraform:
 
 ```powershell
-$AccountId = aws sts get-caller-identity --query Account --output text
-$StateBucket = "canchaya-terraform-state-$AccountId"
+$StateBucket = "canchaya-tfstate-590184068430"
 aws s3api create-bucket --bucket $StateBucket --region us-east-1
 aws s3api put-bucket-versioning --bucket $StateBucket --versioning-configuration Status=Enabled
 aws s3api put-bucket-encryption --bucket $StateBucket --server-side-encryption-configuration '{"Rules":[{"ApplyServerSideEncryptionByDefault":{"SSEAlgorithm":"AES256"}}]}'
 aws s3api put-public-access-block --bucket $StateBucket --public-access-block-configuration BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true
 ```
 
-Editar `infra/terraform/versions.tf` y reemplazar `REPLACE_WITH_UNIQUE_CANCHAYA_STATE_BUCKET` por `$StateBucket`. No versionar otro bucket ni el archivo de variables.
+El nombre debe coincidir con `infra/terraform/versions.tf`. Si el bucket ya existe, no vuelvas a crearlo; verifica su cifrado, versionado y bloqueo de acceso público. No versionar el archivo de variables.
 
 ### 2. Aprovisionar toda la infraestructura base
 
