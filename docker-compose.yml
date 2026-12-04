@@ -1,0 +1,74 @@
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: canchaya
+      POSTGRES_USER: canchaya
+      POSTGRES_PASSWORD: local-dev-password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U canchaya -d canchaya"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  canchas-service:
+    build:
+      context: ./services/canchas-service
+    environment: &database
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_NAME: canchaya
+      DB_USER: canchaya
+      DB_PASSWORD: local-dev-password
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8001:8001"
+
+  reservas-service:
+    build:
+      context: ./services/reservas-service
+    environment:
+      <<: *database
+      CANCHAS_SERVICE_URL: http://canchas-service:8001
+    depends_on:
+      postgres:
+        condition: service_healthy
+      canchas-service:
+        condition: service_started
+    ports:
+      - "8002:8002"
+
+  pagos-service:
+    build:
+      context: ./services/pagos-service
+    environment:
+      <<: *database
+      RESERVAS_SERVICE_URL: http://reservas-service:8002
+    depends_on:
+      postgres:
+        condition: service_healthy
+      reservas-service:
+        condition: service_started
+    ports:
+      - "8003:8003"
+
+  frontend:
+    image: nginx:1.27-alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./frontend/index.html:/usr/share/nginx/html/index.html:ro
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - canchas-service
+      - reservas-service
+      - pagos-service
+
+volumes:
+  postgres_data:

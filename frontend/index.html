@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a24">
+  <title>CanchaYa | Reserva tu juego</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17352d;
+      --muted: #64746d;
+      --green: #176b4d;
+      --lime: #d3f36b;
+      --paper: #f5f7f2;
+      --line: #e2e8df;
+      --white: #fff;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
+    header {
+      padding: 22px max(24px, calc((100% - 1120px) / 2));
+      display: flex; align-items: center; justify-content: space-between;
+      color: white; background: #102a24;
+    }
+    .brand { display: flex; gap: 11px; align-items: center; font-weight: 800; letter-spacing: -.03em; }
+    .mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px; color: #102a24; background: var(--lime); }
+    header small { color: #c4d2cb; }
+    main { max-width: 1120px; margin: auto; padding: 52px 24px 72px; }
+    .hero { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px; margin-bottom: 32px; }
+    .eyebrow { color: var(--green); font-size: .75rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    h1 { margin: 10px 0 8px; max-width: 640px; font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.03; letter-spacing: -.06em; }
+    .intro { max-width: 590px; margin: 0; color: var(--muted); line-height: 1.6; }
+    .badge { padding: 11px 15px; border: 1px solid var(--line); border-radius: 999px; background: white; color: var(--green); font-size: .85rem; font-weight: 700; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .card { padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--white); box-shadow: 0 5px 22px #18372a08; }
+    .card h2 { margin: 0 0 5px; font-size: 1.15rem; letter-spacing: -.025em; }
+    .card > p { margin: 0 0 21px; color: var(--muted); font-size: .9rem; }
+    form { display: grid; gap: 13px; }
+    .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label { display: grid; gap: 6px; color: #40564d; font-size: .8rem; font-weight: 700; }
+    input, select {
+      width: 100%; min-height: 43px; padding: 10px 12px; border: 1px solid var(--line);
+      border-radius: 9px; outline: none; background: #fff; color: var(--ink); font: inherit; font-size: .9rem;
+    }
+    input:focus, select:focus { border-color: var(--green); box-shadow: 0 0 0 3px #176b4d18; }
+    button {
+      justify-self: start; min-height: 42px; padding: 0 17px; border: 0; border-radius: 9px;
+      background: var(--green); color: white; cursor: pointer; font: inherit; font-size: .88rem; font-weight: 750;
+    }
+    button:hover { background: #10583e; }
+    .secondary { border: 1px solid var(--line); background: white; color: var(--ink); }
+    .secondary:hover { background: var(--paper); }
+    .section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 34px 0 14px; }
+    .section-head h2 { margin: 0; font-size: 1.2rem; }
+    .list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .item { padding: 17px; border: 1px solid var(--line); border-radius: 14px; background: white; }
+    .item strong { display: block; margin-bottom: 5px; }
+    .item span { color: var(--muted); font-size: .84rem; }
+    .item b { float: right; color: var(--green); }
+    .empty { grid-column: 1/-1; padding: 23px; border: 1px dashed #cbd6cc; border-radius: 12px; color: var(--muted); text-align: center; }
+    #notice { position: fixed; right: 20px; bottom: 20px; max-width: min(440px, calc(100vw - 40px)); padding: 13px 17px; border-radius: 11px; background: #17352d; color: white; box-shadow: 0 12px 35px #0002; }
+    #notice[hidden] { display: none; }
+    @media (max-width: 720px) {
+      main { padding-top: 36px; }
+      .hero { grid-template-columns: 1fr; }
+      .badge { justify-self: start; }
+      .grid { grid-template-columns: 1fr; }
+      .list { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 420px) { .fields { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="mark">CY</span> CanchaYa</div>
+    <small>Tu próximo partido empieza aquí</small>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Deporte, sin complicaciones</div>
+        <h1>Encuentra tu cancha. Arma el partido.</h1>
+        <p class="intro">Explora canchas sintéticas, reserva el horario que te funciona y confirma tu lugar con un pago sencillo.</p>
+      </div>
+      <div class="badge">⚽&nbsp; Juega a tu manera</div>
+    </section>
+
+    <section class="grid" aria-label="Acciones de reserva">
+      <article class="card">
+        <h2>Publicar una cancha</h2>
+        <p>Registra una cancha para que aparezca en el catálogo.</p>
+        <form id="cancha-form">
+          <label>Nombre<input name="nombre" placeholder="Ej. Arena Norte" required maxlength="120"></label>
+          <div class="fields">
+            <label>Deporte<input name="deporte" placeholder="Fútbol 7" required maxlength="80"></label>
+            <label>Precio por hora<input name="precio_hora" type="number" min="0.01" step="0.01" placeholder="45.00" required></label>
+          </div>
+          <button type="submit">Crear cancha</button>
+        </form>
+      </article>
+
+      <article class="card">
+        <h2>Reservar una cancha</h2>
+        <p>Elige una cancha disponible y agenda tu partido.</p>
+        <form id="reserva-form">
+          <label>Cancha<select name="cancha_id" id="cancha-select" required><option value="">Primero carga el catálogo</option></select></label>
+          <label>Nombre del cliente<input name="cliente" placeholder="Tu nombre" required maxlength="120"></label>
+          <div class="fields">
+            <label>Fecha<input name="fecha" type="date" required></label>
+            <label>Hora<input name="hora" type="time" required></label>
+          </div>
+          <button type="submit">Crear reserva</button>
+        </form>
+      </article>
+
+      <article class="card">
+        <h2>Pagar y confirmar</h2>
+        <p>Registra el pago simulado para confirmar la reserva.</p>
+        <form id="pago-form">
+          <label>Reserva<select name="reserva_id" id="reserva-select" required><option value="">Primero crea una reserva</option></select></label>
+          <div class="fields">
+            <label>Monto<input name="monto" type="number" min="0.01" step="0.01" placeholder="45.00" required></label>
+            <label>Método<select name="metodo" required><option value="TARJETA">Tarjeta (simulado)</option><option value="TRANSFERENCIA">Transferencia (simulado)</option></select></label>
+          </div>
+          <button type="submit">Pagar y confirmar</button>
+        </form>
+      </article>
+
+      <article class="card">
+        <h2>Tu actividad</h2>
+        <p>Consulta reservas y pagos registrados.</p>
+        <button class="secondary" id="refresh-activity" type="button">Actualizar actividad</button>
+        <div id="activity" style="margin-top:16px;color:#64746d;font-size:.88rem">Aún no hay datos cargados.</div>
+      </article>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Canchas para jugar</h2>
+        <button class="secondary" id="refresh-canchas" type="button">Actualizar canchas</button>
+      </div>
+      <div class="list" id="canchas-list"><div class="empty">Cargando canchas…</div></div>
+    </section>
+  </main>
+  <div id="notice" role="status" aria-live="polite" hidden></div>
+
+  <script>
+    const notice = document.querySelector("#notice");
+    let noticeTimer;
+
+    function showNotice(message) {
+      notice.textContent = message;
+      notice.hidden = false;
+      clearTimeout(noticeTimer);
+      noticeTimer = setTimeout(() => { notice.hidden = true; }, 4000);
+    }
+
+    async function api(path, options) {
+      const response = await fetch(path, {
+        ...options,
+        headers: { "Content-Type": "application/json", ...(options && options.headers) }
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.detail || `Error HTTP ${response.status}`);
+      return data;
+    }
+
+    function option(label, value) {
+      const element = document.createElement("option");
+      element.value = value;
+      element.textContent = label;
+      return element;
+    }
+
+    async function loadCanchas() {
+      const canchas = await api("/api/canchas");
+      const list = document.querySelector("#canchas-list");
+      list.replaceChildren();
+      const select = document.querySelector("#cancha-select");
+      select.replaceChildren(option("Selecciona una cancha", ""));
+      canchas.filter(c => c.activa).forEach(c => {
+        const card = document.createElement("article");
+        card.className = "item";
+        const title = document.createElement("strong");
+        title.textContent = c.nombre;
+        const detail = document.createElement("span");
+        detail.textContent = c.deporte;
+        const price = document.createElement("b");
+        price.textContent = `$${Number(c.precio_hora).toFixed(2)} / h`;
+        card.append(title, detail, price);
+        list.append(card);
+        select.append(option(`${c.nombre} · ${c.deporte} · $${Number(c.precio_hora).toFixed(2)}/h`, c.id));
+      });
+      if (!list.children.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "Todavía no hay canchas activas. ¡Publica la primera!";
+        list.append(empty);
+      }
+    }
+
+    async function loadActivity() {
+      const [reservas, pagos] = await Promise.all([api("/api/reservas"), api("/api/pagos")]);
+      const select = document.querySelector("#reserva-select");
+      select.replaceChildren(option("Selecciona una reserva", ""));
+      reservas.forEach(r => select.append(option(`#${r.id} · ${r.cliente} · ${r.fecha} ${r.hora} · ${r.estado}`, r.id)));
+      const activity = document.querySelector("#activity");
+      activity.textContent = `${reservas.length} reserva(s) · ${pagos.length} pago(s) registrados.`;
+    }
+
+    async function submitForm(form, path, successMessage, afterSubmit) {
+      try {
+        const payload = Object.fromEntries(new FormData(form).entries());
+        if (payload.cancha_id || payload.reserva_id) {
+          if (payload.cancha_id) payload.cancha_id = Number(payload.cancha_id);
+          if (payload.reserva_id) payload.reserva_id = Number(payload.reserva_id);
+        }
+        if (payload.precio_hora || payload.monto) {
+          if (payload.precio_hora) payload.precio_hora = Number(payload.precio_hora);
+          if (payload.monto) payload.monto = Number(payload.monto);
+        }
+        await api(path, { method: "POST", body: JSON.stringify(payload) });
+        form.reset();
+        showNotice(successMessage);
+        if (afterSubmit) await afterSubmit();
+      } catch (error) {
+        showNotice(error.message);
+      }
+    }
+
+    document.querySelector("#cancha-form").addEventListener("submit", event => {
+      event.preventDefault();
+      submitForm(event.currentTarget, "/api/canchas", "Cancha creada.", loadCanchas);
+    });
+    document.querySelector("#reserva-form").addEventListener("submit", event => {
+      event.preventDefault();
+      submitForm(event.currentTarget, "/api/reservas", "Reserva creada en estado PENDIENTE.", loadActivity);
+    });
+    document.querySelector("#pago-form").addEventListener("submit", event => {
+      event.preventDefault();
+      submitForm(event.currentTarget, "/api/pagos", "Pago registrado y reserva confirmada.", loadActivity);
+    });
+    document.querySelector("#refresh-canchas").addEventListener("click", () => loadCanchas().catch(e => showNotice(e.message)));
+    document.querySelector("#refresh-activity").addEventListener("click", () => loadActivity().catch(e => showNotice(e.message)));
+    Promise.all([loadCanchas(), loadActivity()]).catch(error => showNotice(error.message));
+  </script>
+</body>
+</html>

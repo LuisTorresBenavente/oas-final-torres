@@ -1,0 +1,262 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: canchas-service
+  namespace: canchaya
+  labels:
+    app: canchas-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: canchas-service
+  template:
+    metadata:
+      labels:
+        app: canchas-service
+    spec:
+      serviceAccountName: canchaya-secrets-reader
+      containers:
+        - name: app
+          image: 000000000000.dkr.ecr.us-east-1.amazonaws.com/canchas-service:latest
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: 8001
+          envFrom:
+            - configMapRef:
+                name: canchaya-config
+            - secretRef:
+                name: canchaya-db
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 300m
+              memory: 256Mi
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          securityContext:
+            allowPrivilegeEscalation: false
+            runAsNonRoot: true
+            runAsUser: 10001
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: secrets-store
+              mountPath: /mnt/secrets-store
+              readOnly: true
+      volumes:
+        - name: secrets-store
+          csi:
+            driver: secrets-store.csi.k8s.io
+            readOnly: true
+            volumeAttributes:
+              secretProviderClass: canchaya-database
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: canchas-service
+  namespace: canchaya
+spec:
+  type: ClusterIP
+  selector:
+    app: canchas-service
+  ports:
+    - name: http
+      port: 8001
+      targetPort: http
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: canchas-service
+  namespace: canchaya
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: canchas-service
+  minReplicas: 1
+  maxReplicas: 4
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 50
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: reservas-service
+  namespace: canchaya
+  labels:
+    app: reservas-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: reservas-service
+  template:
+    metadata:
+      labels:
+        app: reservas-service
+    spec:
+      serviceAccountName: canchaya-secrets-reader
+      containers:
+        - name: app
+          image: 000000000000.dkr.ecr.us-east-1.amazonaws.com/reservas-service:latest
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: 8002
+          envFrom:
+            - configMapRef:
+                name: canchaya-config
+            - secretRef:
+                name: canchaya-db
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 300m
+              memory: 256Mi
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          securityContext:
+            allowPrivilegeEscalation: false
+            runAsNonRoot: true
+            runAsUser: 10001
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: secrets-store
+              mountPath: /mnt/secrets-store
+              readOnly: true
+      volumes:
+        - name: secrets-store
+          csi:
+            driver: secrets-store.csi.k8s.io
+            readOnly: true
+            volumeAttributes:
+              secretProviderClass: canchaya-database
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: reservas-service
+  namespace: canchaya
+spec:
+  type: ClusterIP
+  selector:
+    app: reservas-service
+  ports:
+    - name: http
+      port: 8002
+      targetPort: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pagos-service
+  namespace: canchaya
+  labels:
+    app: pagos-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pagos-service
+  template:
+    metadata:
+      labels:
+        app: pagos-service
+    spec:
+      serviceAccountName: canchaya-secrets-reader
+      containers:
+        - name: app
+          image: 000000000000.dkr.ecr.us-east-1.amazonaws.com/pagos-service:latest
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: 8003
+          envFrom:
+            - configMapRef:
+                name: canchaya-config
+            - secretRef:
+                name: canchaya-db
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 300m
+              memory: 256Mi
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          securityContext:
+            allowPrivilegeEscalation: false
+            runAsNonRoot: true
+            runAsUser: 10001
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: secrets-store
+              mountPath: /mnt/secrets-store
+              readOnly: true
+      volumes:
+        - name: secrets-store
+          csi:
+            driver: secrets-store.csi.k8s.io
+            readOnly: true
+            volumeAttributes:
+              secretProviderClass: canchaya-database
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: pagos-service
+  namespace: canchaya
+spec:
+  type: ClusterIP
+  selector:
+    app: pagos-service
+  ports:
+    - name: http
+      port: 8003
+      targetPort: http

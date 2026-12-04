@@ -1,0 +1,4 @@
+aws_region        = "us-east-1"
+project_name      = "canchaya"
+alert_email       = "replace-with-your-email@example.com"
+github_repository = "vallegrande/ASE251S4_T03_mo"

@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: canchaya
+  labels:
+    app.kubernetes.io/part-of: canchaya
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: canchaya-config
+  namespace: canchaya
+data:
+  CANCHAS_SERVICE_URL: "http://canchas-service:8001"
+  RESERVAS_SERVICE_URL: "http://reservas-service:8002"
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: canchaya-secrets-reader
+  namespace: canchaya

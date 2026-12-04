@@ -1,0 +1,39 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: canchaya-api
+  namespace: canchaya
+  annotations:
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/load-balancer-name: canchaya-public-alb
+    alb.ingress.kubernetes.io/healthcheck-path: /health
+    alb.ingress.kubernetes.io/success-codes: "200"
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80}]'
+    alb.ingress.kubernetes.io/tags: Proyecto=AP10,Alumno=torres
+spec:
+  ingressClassName: alb
+  rules:
+    - http:
+        paths:
+          - path: /api/canchas
+            pathType: Prefix
+            backend:
+              service:
+                name: canchas-service
+                port:
+                  number: 8001
+          - path: /api/reservas
+            pathType: Prefix
+            backend:
+              service:
+                name: reservas-service
+                port:
+                  number: 8002
+          - path: /api/pagos
+            pathType: Prefix
+            backend:
+              service:
+                name: pagos-service
+                port:
+                  number: 8003
